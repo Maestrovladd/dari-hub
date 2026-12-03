@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Дари — Та же ты. Новая жизнь. | Материалы команды</title><style>*{box-sizing:border-box} :root{--ink:#2b2332;--muted:#74677f;--bg:#f7f3fa;--paper:#fffdfd;--line:#dfd5e8;--accent:#754b97;--dark:#39224e;--amber:#9a672b}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,input,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #b49bcf;outline-offset:3px}aside{width:274px;position:fixed;inset:0 auto 0 0;background:#eee7f5;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:23px 15px 14px;z-index:20} .brand{padding:0 12px 19px;border-bottom:1px solid var(--line);margin-bottom:13px}.brand b{font-size:23px;letter-spacing:-.08em}.brand small{display:block;color:var(--muted);font-size:12px;line-height:1.5}.nav{overflow:auto;flex:1;min-height:0}.nav a{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink);padding:10px 12px;border-radius:8px;line-height:1.35;margin:2px 0}.nav a.active{background:var(--dark);color:white;font-weight:650}.nav a:hover{text-decoration:none;background:#e4d8ee}.nav a.active:hover{background:var(--dark)}.nav a .mark{color:#9272ae;font-size:12px}.nav a.active .mark{color:#e0ccec}.sidefoot{padding:12px 12px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}main{margin-left:274px;min-height:100vh}.topbar{position:sticky;top:0;background:#f7f3faf5;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 32px;display:flex;align-items:center;gap:12px;z-index:10}.search{max-width:400px;flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:9px 12px;color:var(--ink)}.topbar .spacer{flex:1}.btn{border:1px solid #cfc0dd;border-radius:8px;padding:8px 13px;background:var(--paper);color:var(--dark);font-size:13px;font-weight:600;white-space:nowrap}.btn:hover{background:#efe7f6}.menu{display:none}.page{display:none;padding:34px 40px 70px;max-width:1260px;margin:auto}.page.active{display:block}.pagehead{margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--muted)}h1,h2,h3{line-height:1.23;letter-spacing:-.025em}h1{font-size:34px;margin:9px 0 10px}h2{font-size:22px;margin:25px 0 12px}h3{font-size:17px;margin:22px 0 9px}p{margin:9px 0 14px}.lead{color:var(--muted);max-width:850px;font-size:16px}.headline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tag{border:1px solid #d7c8e5;border-radius:99px;background:#efe6f6;color:#65417e;font-size:11px;font-weight:600;padding:3px 10px;display:inline-block}.tag.amber{background:#f6eadb;border-color:#e6cfae;color:#81521c}.hero{background:var(--dark);color:#fcf7ff;border-radius:18px;padding:36px 40px;margin-bottom:16px;position:relative;overflow:hidden}.hero .eyebrow,.hero p{color:#e2d2ee}.hero-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,6.6vw,86px);line-height:.98;letter-spacing:-.055em;margin:28px 0 20px}.hero p{max-width:630px;font-size:17px}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.hero-meta span{border:1px solid #8c72a4;border-radius:30px;font-size:12px;padding:6px 12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 24px}.metrics>div{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:18px}.metrics b{display:block;font-size:31px;letter-spacing:-.05em;line-height:1.1;color:var(--dark);margin-bottom:6px}.metrics span{font-size:12px;color:var(--muted)}.block{margin:26px 0}.block>h2{margin-top:0}.jumpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.jump{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:5px;color:var(--ink)}.jump:hover{background:#f0e8f7;text-decoration:none}.jump small,.jump span{font-size:12px;color:var(--muted)}.jump b{font-size:16px}.jump span{margin-top:auto;color:var(--accent)}.note{border-left:3px solid #a58bbd;padding:14px 18px;background:#f0e9f7;border-radius:0 9px 9px 0;margin:20px 0}.note p{margin:5px 0;color:#493653}.chain{display:flex;flex-direction:column;gap:18px;margin:18px 0}.chainitem{position:relative;text-align:center;padding:17px 18px;border:1px solid var(--line);background:var(--paper);border-radius:10px}.chainitem:not(:last-child)::after{content:"↓";position:absolute;bottom:-22px;left:calc(50% - 6px);color:var(--muted);font-size:16px}.chainitem span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}.chainitem strong{font-size:17px;line-height:1.4;display:block}.compare,.offergrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch;margin:15px 0}.compare>div{min-width:0}.compare h3{text-align:center}.simplecard,.offer{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:23px}.offer{display:flex;flex-direction:column}.offer small,.simplecard small{color:var(--muted);font-size:12px;font-weight:650}.offer .eyebrow{margin-top:22px}.offer h2{font-family:Georgia,serif;font-size:36px;font-weight:500;line-height:1.05;margin:12px 0}.offer h3{margin:10px 0;font-size:19px}.offer .price{margin-top:auto;padding-top:10px;font-size:26px;font-weight:700;color:var(--dark)}.copyoffer{background:transparent;border:1px solid var(--line);padding:8px;border-radius:7px;margin-top:14px;color:var(--accent)}.table-scroll{overflow:auto;margin:15px 0 23px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid #eee8f3;line-height:1.55}th{font-size:12px;background:#eee6f5;color:#453452;font-weight:700;position:sticky;top:0}tr:last-child td{border-bottom:0}tr:nth-child(even) td{background:#fcf9fe}td:first-child{font-weight:550;min-width:72px}ul,ol{padding-left:23px}li{margin:6px 0}blockquote{margin:14px 0;border-left:3px solid #c3afd9;padding:5px 15px;color:#5d496a}code{font-size:12px;overflow-wrap:anywhere}pre{overflow:auto;padding:14px;background:#f1eaf7;border-radius:8px}details.fold{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:12px 0}details summary{cursor:pointer;padding:15px 18px;font-weight:650;color:var(--dark)}details[open] summary{border-bottom:1px solid var(--line)}.fold-body{padding:8px 18px 18px;overflow-wrap:anywhere}.landing{border:1px solid var(--line);background:#fcf9ff;border-radius:16px;overflow:hidden;max-width:900px;margin:20px auto}.landing-hero{padding:48px 45px;background:#39224e;color:#fcf8ff}.landing-hero .eyebrow{color:#e1d1ee}.landing-hero h2{font-family:Georgia,serif;font-size:clamp(44px,6vw,72px);line-height:.99;font-weight:400;letter-spacing:-.055em;margin:25px 0}.landing-hero h3{font-size:23px;max-width:650px;font-weight:500;line-height:1.4}.landing-hero p{color:#e9dbf2;max-width:620px}.landing-cta{padding:13px 20px;background:#e9dbf4;color:#39224e;display:inline-block;border-radius:8px;font-weight:700;margin:16px 0 5px}.landing-hero small{display:block;color:#d2bfe2}.landing-block{padding:28px 40px;border-bottom:1px solid #e6dcec}.landing-block:nth-child(odd){background:#f3edf8}.landing-block h2{margin-top:7px;font-size:26px}.landing-block p{font-size:16px}.landing-block li{padding:5px 0}.review{margin-top:35px;border-top:1px solid #d2c0df;padding:22px;background:#f0e9f7;border-radius:12px}.review h2{margin:0 0 6px}.review p{font-size:13px;color:var(--muted)}.review-options{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.review-options button{background:var(--paper);border:1px solid #d5c8e1;border-radius:7px;padding:8px 14px;font-weight:600;color:var(--ink);font-size:13px}.review-options button.selected{background:var(--dark);color:#fff;border-color:var(--dark)}.review textarea{width:100%;min-height:100px;border:1px solid #d4c6e0;border-radius:8px;padding:12px;resize:vertical;background:var(--paper)}.saved{color:var(--muted);font-size:12px}.searchpanel{display:none;position:fixed;top:65px;left:calc(274px + 32px);width:min(580px,calc(100vw - 340px));max-height:70vh;overflow:auto;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 25px #0001;border-radius:12px;z-index:40;padding:12px}.searchpanel.open{display:block}.result{padding:12px;border-bottom:1px solid var(--line);display:block;color:var(--ink);cursor:pointer}.result small{display:block;color:var(--muted);font-size:12px}.result:hover{background:#f2ebf8}.toast{position:fixed;bottom:22px;right:22px;background:var(--dark);color:#fff;padding:10px 17px;border-radius:9px;display:none;z-index:60}.overlay{display:none}@media(min-width:1450px){.page{padding-left:55px;padding-right:55px}}@media(max-width:900px){aside{width:240px}main{margin-left:240px}.page{padding:25px 24px 55px}.topbar{padding:10px 24px}.jumpgrid{grid-template-columns:repeat(2,1fr)}.searchpanel{left:264px;width:calc(100vw - 290px)}.offergrid{grid-template-columns:1fr}.metrics b{font-size:26px}}@media(max-width:700px){aside{transform:translateX(-100%);transition:transform .2s;width:min(290px,85vw)}aside.open{transform:none}.overlay.open{display:block;position:fixed;inset:0;background:#0005;z-index:19}main{margin-left:0}.menu{display:block}.topbar{padding:9px 12px;gap:6px}.topbar .spacer{display:none}.topbar .btn{font-size:11px;padding:8px}.search{font-size:13px;padding:8px;max-width:none}.page{padding:22px 16px 50px}h1{font-size:28px}.hero{padding:26px 22px}.hero-title{font-size:54px}.metrics{gap:6px}.metrics>div{padding:12px 9px}.metrics b{font-size:24px}.metrics span{font-size:11px}.jumpgrid{grid-template-columns:1fr 1fr}.jump{padding:12px}.compare{gap:8px}.chainitem{padding:11px 8px}.chainitem strong{font-size:14px}.landing-hero{padding:30px 21px}.landing-block{padding:24px 20px}.landing-hero h2{font-size:51px}.landing-hero h3{font-size:20px}.searchpanel{left:10px;top:55px;width:calc(100vw - 20px)}.review{padding:16px}.offer h2{font-size:32px}}@media print{aside,.topbar,.review,.searchpanel,.toast{display:none!important}main{margin:0}.page{display:block!important;page-break-before:always;padding:10px}#home{page-break-before:auto}.hero{print-color-adjust:exact}details{display:none}table{min-width:0;font-size:10px}.table-scroll{overflow:visible}.landing-hero{print-color-adjust:exact}}
+.hero,.landing-hero{background:linear-gradient(125deg,#332044 0%,#503064 100%)}.hero-title{letter-spacing:-.04em}.tag:not(.amber){background:#f0e6f8;color:#65417e}.nav a.active{background:#573570}.nav a.active:hover{background:#573570}.landing-cta{background:#eadcf5}.note{border-left-color:#a58bbd}.review{background:#f0e9f7}.landing-block{border-bottom-color:#e6dcec} .team-tasks li{margin:10px 0}.team-tasks strong{color:var(--dark)}
+</style></head><body><aside><div class="brand"><b>ДАРИ<span style="color:#9563bd">.</span></b><small>Та же ты. Новая жизнь.<br/>Материалы команды</small></div><nav class="nav"><a data-id="home" href="#home"><span>Обзор запуска</span><span class="mark"></span></a><a data-id="s1" href="#s1"><span>01 · Концепция</span><span class="mark"></span></a><a data-id="s2" href="#s2"><span>02 · Методическое ядро</span><span class="mark"></span></a><a data-id="s3" href="#s3"><span>03 · Офферы</span><span class="mark"></span></a><a data-id="s4" href="#s4"><span>04 · Карта смыслов</span><span class="mark"></span></a><a data-id="s5" href="#s5"><span>05 · Драматургия</span><span class="mark"></span></a><a data-id="s6" href="#s6"><span>06 · Союз с собой</span><span class="mark"></span></a><a data-id="s7" href="#s7"><span>07 · Лендинг</span><span class="mark"></span></a><a data-id="funnel" href="#funnel"><span>07 · Воронка и лид-магнит</span><span class="mark"></span></a><a data-id="s8" href="#s8"><span>08 · Контент-план</span><span class="mark"></span></a><a data-id="s9" href="#s9"><span>09 · Презентация</span><span class="mark"></span></a><a data-id="s10" href="#s10"><span>10 · Проверка готовности</span><span class="mark"></span></a></nav><div class="sidefoot"><div id="progress">0 разделов принято</div><div>3 декабря 2026 · рабочие материалы</div></div></aside><div class="overlay"></div><main><div class="topbar"><button aria-label="Меню" class="btn menu" id="menu">☰</button><input aria-label="Поиск по материалам" class="search" id="search" placeholder="Поиск по материалам…" type="search"/><div class="spacer"></div><button class="btn" id="export">Выгрузить замечания</button></div><section class="page" data-title="Штаб декабрьского запуска" id="home"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>Штаб декабрьского запуска</h1><span class="tag">Для команды</span></div><p class="lead">Все материалы мастер-класса и декабрьского запуска в одном месте.</p></div><div class="hero"><div class="eyebrow">ДЕКАБРЬСКИЙ ЗАПУСК · ДАРИ</div><div class="hero-title">Та же ты.<br/>Новая жизнь.</div><p>Концепция, программа, предложение, продвижение и подготовка встречи.</p><div class="hero-meta"><span>12 декабря 2026</span><span>969 ₽</span><span>Один живой мастер-класс</span></div></div><div class="metrics"><div><b>9</b><span>этапов разработаны в черновике</span></div><div><b>10</b><span>этап — предварительная проверка</span></div><div><b>49</b><span>слайдов, дизайн на переработку</span></div></div><div class="block"><h2>Что согласовано</h2><p>Название и большая идея. Один день, один тариф 969 ₽, выборочные разборы. Прогрев 3–8 декабря, продажи мастер-класса 8–12 декабря, встреча 12 декабря. Продажи «Союза с собой» 12–15 декабря; постпродажи 15–25 декабря при открытом наборе. Старт пятого сезона 15 декабря, длительность 10 недель. Запись планируем использовать в дальнейшем.</p>
+</div><div class="block"><h2>С чего начать просмотр</h2><div class="jumpgrid"><a class="jump" href="#s1"><small>Стратегия</small><b>01 · Концепция</b><span>Открыть →</span></a><a class="jump" href="#s2"><small>Практика</small><b>02 · Методическое ядро</b><span>Открыть →</span></a><a class="jump" href="#s3"><small>Предложение</small><b>03 · Офферы</b><span>Открыть →</span></a><a class="jump" href="#s4"><small>Аргументы</small><b>04 · Карта смыслов</b><span>Открыть →</span></a><a class="jump" href="#s5"><small>Ход встречи</small><b>05 · Драматургия</b><span>Открыть →</span></a><a class="jump" href="#s6"><small>Продолжение</small><b>06 · Союз с собой</b><span>Открыть →</span></a><a class="jump" href="#s7"><small>Макет страницы</small><b>07 · Лендинг</b><span>Открыть →</span></a><a class="jump" href="#funnel"><small>Путь клиента</small><b>07 · Воронка и лид-магнит</b><span>Открыть →</span></a><a class="jump" href="#s8"><small>Календарь</small><b>08 · Контент-план</b><span>Открыть →</span></a><a class="jump" href="#s9"><small>На переработку</small><b>09 · Презентация</b><span>Открыть →</span></a><a class="jump" href="#s10"><small>Перед эфиром</small><b>10 · Проверка готовности</b><span>Открыть →</span></a></div></div><div class="note"><strong>Что осталось согласовать</strong><p>Практику с Дари, время и условия участия, предложение «Союза с собой» и правила скидки. Презентация пока на переработке.</p></div></section><section class="page" data-title="01. Стратегия и концепция" id="s1"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>01. Стратегия и концепция</h1><span class="tag">Идея согласована</span></div><p class="lead">Что мы продаём, почему выбрали эту идею, на какие желания и реальные обстоятельства опираемся.</p></div><div class="chain"><div class="chainitem"><span>Глубинное желание</span><strong>Хочу, чтобы моя жизнь наконец стала такой, какой я сама хочу её проживать.</strong></div><div class="chainitem"><span>Что мешает</span><strong>В важных ситуациях я продолжаю действовать привычным образом, хотя хочу другого.</strong></div><div class="chainitem"><span>Новый взгляд</span><strong>Я могу сохранять свою индивидуальность и учиться иначе воспринимать происходящее, реагировать и выбирать.</strong></div><div class="chainitem"><span>Что получу</span><strong>Разберусь в одной своей ситуации и определю, какое действие могу попробовать.</strong></div><div class="chainitem"><span>Инструмент</span><strong>Живой практический мастер-класс Дари с выборочными разборами.</strong></div></div><div class="block"><h2>Большая идея</h2><p><strong>Чтобы изменить свою жизнь, тебе не нужно становиться другим человеком.</strong></p>
+<p>Новые цели сами по себе не меняют привычные реакции. У человека уже есть индивидуальность, характер, качества и опыт. Дари предлагает усиливать себя, исследовать своё восприятие и выбирать, как действовать дальше. Важная граница: не все обстоятельства зависят от человека.</p>
+</div><div class="block"><h2>Почему именно эта концепция</h2><p>Авторская позиция подтверждается публикациями 5 мая, 16, 21 и 26 сентября, июльскими эфирами и последним кружочком. Тема знакома аудитории: новое основание заплатить — <strong>применить её к своей ситуации и уйти с конкретным следующим шагом</strong>.</p>
+<p>По ноябрьской презентации, 63% из 953 респондентов выбрали «Вернуть вкус к собственной жизни». Первичный скриншот не найден. Деньги и поиск своего дела — наблюдения команды, а не подтверждённый рейтинг спроса. Исторически среди вопросов подписчиц преобладали отношения.</p>
+</div><h3>Зачем этот запуск</h3>
+<ol>
+<li>Самостоятельная ценность билета: участница получает завершённую практику. 2. Подходящий переход в длительный групповой процесс СС. 3. Проверка реального интереса к авторской территории. 4. Материал для будущих запусков. Приоритеты: качество результата → доверие → продажи → повторное использование.</li>
+</ol>
+
+
+<h3>Аудитория и маршруты</h3>
+<ul>
+<li>Новые: узнаваемая бытовая ситуация, объяснение механизма простыми словами, доверие к эксперту.</li>
+<li>Тёплые, были на бесплатных эфирах: практическая новизна, возможность применить к себе; не повторяем лекцию.</li>
+<li>Брони СС: отдельный честный маршрут, добровольный МК и условия акции только после проверки.</li>
+<li>Уже оплатили СС: не дублировать продажу предобучения; решение о доступе принимает продюсер, пока не обещаем бесплатный или платный доступ.</li>
+<li>Готовы купить СС: не принуждать проходить через МК, сохранить прямой путь к актуальному предложению.</li>
+</ul>
+
+
+<div class="review" data-review="s1"><h2>Замечания команды</h2><p>Отметь решение и запиши правки.</p><div class="review-options"><button data-state="accepted">Принято</button><button data-state="revise">Доработать</button><button data-state="pending">Обсудить</button></div><textarea aria-label="Замечания: 01. Стратегия и концепция" placeholder="Что изменить, убрать или уточнить…"></textarea><small class="saved">Не отмечено</small></div></section><section class="page" data-title="02. Методическое ядро" id="s2"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>02. Методическое ядро</h1><span class="tag amber">Требует проверки Дари</span></div><p class="lead">Что Дари предлагает делать на встрече и какой результат действительно можно получить за один день.</p></div><h2>5 смысловых опор</h2>
+<ol>
+<li>Календарь не меняет привычное поведение: между намерением и действием есть разрыв.</li>
+<li>Сохранять индивидуальность, развивать существующие качества. «Себя не надо менять. Себя нужно усиливать» (05.05).</li>
+<li>Значение, которое человек придаёт событию, может влиять на эмоции, импульс и действия. Восприятие и реакции могут влиять друг на друга, это упрощённая учебная схема.</li>
+<li>Выбор: заметить реакцию, признать желание, определить реальные альтернативы. Право ничего не менять прямо сейчас тоже существует.</li>
+<li>Проживание: проверить действие в жизни, заметить последствия, пересмотреть следующий шаг. Не ожидать исчезновения страха; последствия не всегда управляемы.</li>
+</ol>
+<p>Опора на авторскую архитектуру: увидеть себя → выдержать правду → обнаружить точку выбора → прожить решение → интегрировать опыт. В рабочем прототипе мы не претендуем на завершённость всей этой работы за вечер.</p>
+<div class="block"><h2>Как работает подход</h2><div class="compare"><div><h3>Привычный сценарий</h3><div class="chain"><div class="chainitem"><span>Ситуация</span><strong>Клиент спрашивает цену</strong></div><div class="chainitem"><span>Восприятие</span><strong>Он наверняка откажет</strong></div><div class="chainitem"><span>Реакция</span><strong>Страх</strong></div><div class="chainitem"><span>Действие</span><strong>Предлагаю скидку заранее</strong></div><div class="chainitem"><span>Последствие</span><strong>Невыгодные условия</strong></div></div></div><div><h3>Возможность другого выбора</h3><div class="chain"><div class="chainitem"><span>Та же ситуация</span><strong>Клиент спрашивает цену</strong></div><div class="chainitem"><span>Восприятие</span><strong>Я не знаю его ответа</strong></div><div class="chainitem"><span>Реакция</span><strong>Страх может оставаться</strong></div><div class="chainitem"><span>Доступный выбор</span><strong>Назвать обоснованную цену</strong></div><div class="chainitem"><span>Опыт</span><strong>Узнать реальный ответ и сделать вывод</strong></div></div></div></div><div class="note"><strong>Важно</strong><p>Новый выбор не гарантирует продажу и не означает, что страх исчез. Это учебный пример, не история клиентки.</p></div></div><h2>Практика «Карта выбора»</h2>
+<p>Работаем с одним повторяющимся, умеренно трудным, безопасным бытовым эпизодом, не с травматическим опытом. Участница пишет только для себя, вправе пропускать вопросы, выбрать наблюдение вместо действия, отказаться от публичного разбора. Не требуется диагностика, рассказ об интимных деталях, принятие решения за неё.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Шаг</th>
+<th>Вопрос</th>
+<th>Что фиксируем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ситуация</td>
+<td>Что конкретно произошло в последний раз?</td>
+<td>Наблюдаемый эпизод без ярлыков</td>
+</tr>
+<tr>
+<td>2. Желание</td>
+<td>Чего я хотела? Что для меня важно?</td>
+<td>Собственное направление</td>
+</tr>
+<tr>
+<td>3. Восприятие</td>
+<td>Как я объяснила себе происходящее? Что знаю, что предполагаю?</td>
+<td>Факт отдельно от интерпретации</td>
+</tr>
+<tr>
+<td>4. Реакция</td>
+<td>Что почувствовала? Как обычно поступаю?</td>
+<td>Эмоция/импульс, действие</td>
+</tr>
+<tr>
+<td>5. Последствия</td>
+<td>К чему привело действие, что мне в нём помогло или мешало?</td>
+<td>Связь со своим желанием, без обвинения</td>
+</tr>
+<tr>
+<td>6. Ресурсы и границы</td>
+<td>Что зависит от меня? Что нет? Какие качества и поддержка доступны?</td>
+<td>Реалистичные условия</td>
+</tr>
+<tr>
+<td>7. Точка выбора</td>
+<td>Какие варианты у меня есть, включая отложить решение?</td>
+<td>Минимум один альтернативный вариант, если доступен</td>
+</tr>
+<tr>
+<td>8. Проба</td>
+<td>Что безопасного и посильного я хочу проверить? Когда?</td>
+<td>Конкретный шаг и срок либо намерение наблюдать</td>
+</tr>
+<tr>
+<td>9. Проживание</td>
+<td>Что поможет, если будет трудно? Что я замечу после?</td>
+<td>Поддержка, критерий наблюдения, дата сверки</td>
+</tr>
+</tbody>
+</table></div>
+<p>Сокращённая карта: <strong>что случилось / чего хочу / как привычно реагирую и действую / что в моих силах / что попробую и когда / как проверю опыт.</strong> Полная карта используется постепенно в эфире; не выдавать 9 вопросов одним блоком. Практика не требует клинической оценки.</p>
+<h3>Примеры применения</h3>
+<ul>
+<li>Цена: клиент спрашивает цену; хочется достойных условий; ожидание отказа; страх и автоматическая скидка; прибыль меньше, чем хотелось; могу заранее рассчитать цену; назвать её и оставить клиенту выбор; если отказ — записать причины, если известны, и пересмотреть гипотезу. Продажа не гарантирована.</li>
+<li>Найм: хочется профессионального роста; вакансия заинтересовала, но предположила, что не подхожу; не откликнулась; опыт остаётся непроверенным. Изучить требования, выбрать одно подходящее предложение, отправить отклик, если это реалистично. Результат — проверка возможности, не гарантия оффера.</li>
+<li>Отношения: близкий предлагает планы на выходные, хочется отдыха; ожидание, что отказ обидит; соглашаюсь автоматически. Если безопасно, предложить иной день и выслушать ответ. В небезопасных обстоятельствах приоритет поддержка и безопасность, не конфронтация.</li>
+<li>Вкус к жизни: откладываю интересное занятие до идеального свободного дня; могу выделить 15 минут на доступное занятие или запланировать помощь. Не обесценивать объективную нехватку ресурсов.</li>
+</ul>
+<h2>Результат участницы</h2>
+<p>Минимум: один эпизод, своё желание, заметная реакция и доступное действие/наблюдение. Основной: заполненная карта + первое действие и условия поддержки. Расширенный: направление 2027 и повторение упражнения по другим ситуациям после встречи. Не обещать 90-дневную стратегию, терапевтическую трансформацию, рост дохода.
+Тест до публикации: Дари проходит карту на нейтральной ситуации, подтверждает формулировки; 3–5 добровольцев команды, не знакомых с упражнением, выполняют её самостоятельно после 1 примера; измерить время, непонятные вопросы, долю участников с конкретным шагом. Цель внутренней приёмки: все участники теста понимают задачу, большинство могут сформулировать посильный следующий шаг без подсказки; если нет — упростить. Никаких клинических выводов из малого теста.</p>
+<details class="fold"><summary>Открыть рабочий лист участницы</summary><div class="fold-body"><h2>ТА ЖЕ ТЫ. НОВАЯ ЖИЗНЬ.</h2>
+<h2>Карта моего выбора</h2>
+<p>Рабочий лист мастер-класса Дари · 12 декабря 2026</p>
+<p><em>Проект для согласования с Дари. Упражнение образовательное. Выбери одну умеренно сложную повседневную ситуацию. Можно пропустить любой вопрос или остановиться. Записи остаются у тебя. Нет необходимости рассказывать о личном публично. При небезопасных обстоятельствах приоритет — безопасность и подходящая помощь.</em></p>
+<h3>1. Ситуация</h3>
+<p>Что конкретно произошло в последний раз? Какие факты я могу назвать?</p>
+<hr/>
+<h3>2. Желание</h3>
+<p>Чего я хотела? Что для меня в этом важно?</p>
+<hr/>
+<h3>3. Восприятие</h3>
+<p>Как я объяснила себе происходящее? Что знаю, что предполагаю?</p>
+<hr/>
+<h3>4. Реакция</h3>
+<p>Что я почувствовала? Что обычно делаю в такой ситуации?</p>
+<hr/>
+<h3>5. Последствия</h3>
+<p>К чему привело действие? Что из этого мне помогает, а что мешает?</p>
+<hr/>
+<h3>6. Ресурсы и границы</h3>
+<p>Что зависит от меня? Что находится вне моего контроля? Какие качества, возможности или поддержку могу использовать?</p>
+<hr/>
+<h3>7. Точка выбора</h3>
+<p>Какие варианты мне доступны? Можно ли взять время, понаблюдать или ничего пока не менять?</p>
+<hr/>
+<h3>8. Моё решение</h3>
+<p>Какое безопасное и посильное действие или наблюдение я хочу попробовать? Когда?</p>
+<hr/>
+<h3>9. Проживание</h3>
+<p>Что поможет, если будет трудно? Что я замечу после? Когда вернусь к этой карте?</p>
+<hr/>
+<h2>Мой ориентир на 2027 год</h2>
+<p>Направление, в котором хочется двигаться: __________________________</p>
+<p>Первый шаг: ______________________________________________________</p>
+<p>Дата сверки: ______________________________________________________</p>
+<p>Могу пересмотреть решение, если изменятся обстоятельства. Одна встреча не обязана решить всю мою жизнь.</p>
+</div></details><div class="review" data-review="s2"><h2>Замечания команды</h2><p>Отметь решение и запиши правки.</p><div class="review-options"><button data-state="accepted">Принято</button><button data-state="revise">Доработать</button><button data-state="pending">Обсудить</button></div><textarea aria-label="Замечания: 02. Методическое ядро" placeholder="Что изменить, убрать или уточнить…"></textarea><small class="saved">Не отмечено</small></div></section><section class="page" data-title="03. Название и офферы" id="s3"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>03. Название и офферы</h1><span class="tag">На согласование</span></div><p class="lead">Одно название и два варианта подачи. Первый — основной, второй — для сравнения.</p></div><div class="offergrid"><article class="offer"><small>Основной вариант</small><div class="eyebrow">12 ДЕКАБРЯ · ЖИВОЙ МАСТЕР-КЛАСС С РАЗБОРАМИ</div><h2>Та же ты.<br/>Новая жизнь.</h2><h3>Как изменить привычные реакции и начать жить так, как хочется тебе.</h3><p>Разберись, почему в твоей жизни повторяются одни и те же ситуации, и определи, что ты можешь начать выбирать иначе в 2027 году.</p><div class="price">969 ₽</div><button class="copyoffer" data-copy="Как изменить привычные реакции и начать жить так, как хочется тебе.
+Разберись, почему в твоей жизни повторяются одни и те же ситуации, и определи, что ты можешь начать выбирать иначе в 2027 году.">Скопировать оффер</button></article><article class="offer"><small>Более конкретный вариант</small><div class="eyebrow">12 ДЕКАБРЯ · ЖИВОЙ МАСТЕР-КЛАСС С РАЗБОРАМИ</div><h2>Та же ты.<br/>Новая жизнь.</h2><h3>Как перестать действовать по привычке в важных для тебя ситуациях и начать выбирать то, чего ты хочешь.</h3><p>На встрече разберёшь одну свою ситуацию и составишь план первых действий на новый год.</p><div class="price">969 ₽</div><button class="copyoffer" data-copy="Как перестать действовать по привычке в важных для тебя ситуациях и начать выбирать то, чего ты хочешь.
+На встрече разберёшь одну свою ситуацию и составишь план первых действий на новый год.">Скопировать оффер</button></article></div><h3>Что получит участница</h3>
+<p>На мастер-классе ты выберешь одну ситуацию, которая повторяется в твоей жизни, исследуешь, как воспринимаешь её и реагируешь, увидишь доступные тебе варианты и наметишь своё следующее действие. Выборочные разборы покажут, как это может выглядеть на практике. Личный разбор каждому не предусмотрен.</p>
+<h3>Обоснование покупки</h3>
+<ul>
+<li>Новая подписчица: поймёт, как работает подход, и сможет попробовать его на своём примере.</li>
+<li>Тёплая: получит практику, которую можно завершить в рамках встречи, вместо повторения знакомой философии.</li>
+<li>Бронь: отдельное добровольное предложение; скидка только после проверки условий.</li>
+<li>Уже оплатила СС: не обещаем отдельный тариф/доступ без решения команды.</li>
+</ul>
+
+
+
+
+<div class="review" data-review="s3"><h2>Замечания команды</h2><p>Отметь решение и запиши правки.</p><div class="review-options"><button data-state="accepted">Принято</button><button data-state="revise">Доработать</button><button data-state="pending">Обсудить</button></div><textarea aria-label="Замечания: 03. Название и офферы" placeholder="Что изменить, убрать или уточнить…"></textarea><small class="saved">Не отмечено</small></div></section><section class="page" data-title="04. Карта смыслов" id="s4"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>04. Карта смыслов</h1><span class="tag">Рабочая версия</span></div><p class="lead">Путь аудитории от желания перемен до понимания, зачем идти на мастер-класс. Что раскрываем и чем подтверждаем.</p></div><h2>Главные смыслы</h2>
+<p>Корень: хочу проживать свою жизнь по-своему. Внешние желания: вкус к жизни (исторический опрос), деньги и реализация (наблюдения команды), отношения (исторические обращения), свобода решений (сводка). Это параллельные входы, не доказанный рейтинг. Основной конфликт — привычные реакции и решения при желании изменений. Новое убеждение — можно оставаться собой и учиться выбирать иначе. Механизм — восприятие, реакция, желание, выбор, действие, последующий опыт. Платный продукт — самостоятельная практика и разборы.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+
+<th>Приоритет</th>
+<th>Вопрос аудитории</th>
+<th>Убеждение</th>
+<th>Доказательство / способ раскрытия</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+
+<td>Обязательно</td>
+<td>Чего мне хочется от следующего года?</td>
+<td>У меня есть собственные желания, заслуживающие внимания</td>
+<td>Опрос, свежий открытый вопрос, повседневные примеры</td>
+
+</tr>
+<tr>
+
+<td>Обязательно</td>
+<td>Почему многое опять повторяется?</td>
+<td>Некоторые мои привычные действия противоречат желаниям</td>
+<td>Один знакомый эпизод; обращения аудитории</td>
+
+</tr>
+<tr>
+
+<td>Обязательно</td>
+<td>Мне опять нужно стать другой?</td>
+<td>Изменения возможны при сохранении индивидуальности</td>
+<td>Пост 05.05, кружок</td>
+
+</tr>
+<tr>
+
+<td>Обязательно</td>
+<td>Как именно я могу менять что-то?</td>
+<td>Могу замечать интерпретацию и реакцию, рассматривать альтернативы</td>
+<td>Пример «цена» / «выходные»; июльские эфиры</td>
+
+</tr>
+<tr>
+
+<td>Обязательно</td>
+<td>А я могу так, если страшно?</td>
+<td>Иногда можно выбрать посильное действие при сохраняющемся страхе</td>
+<td>Публикация 26.09, учебный пример</td>
+
+</tr>
+<tr>
+
+<td>Дополнительно</td>
+<td>Что у меня уже есть?</td>
+<td>Качества и опыт могут служить ресурсом в подходящем контексте</td>
+<td>21.09 и кружок; не любой недостаток ресурс</td>
+
+</tr>
+<tr>
+
+<td>Дополнительно</td>
+<td>Как связано с деньгами/отношениями?</td>
+<td>Решения влияют на некоторые возможности в этих сферах</td>
+<td>Цена, отклик, переговоры, безопасная граница</td>
+
+</tr>
+<tr>
+
+<td>Обязательно</td>
+<td>Почему доверять Дари?</td>
+<td>Понимаю её позицию и вижу ход работы</td>
+<td>Авторские оригиналы, демонстрация; не доказательство эффективности</td>
+
+</tr>
+<tr>
+
+<td>Обязательно</td>
+<td>За что 969 ₽?</td>
+<td>Смогу попробовать карту на своей ситуации</td>
+<td>Показ заполненного учебного примера, программа, формат</td>
+
+</tr>
+<tr>
+
+<td>Обязательно</td>
+<td>Почему сейчас?</td>
+<td>Хочу начать до нового года; 12.12 есть конкретная встреча</td>
+<td>Дата и реальная программа без искусственного дефицита</td>
+
+</tr>
+<tr>
+
+<td>Дополнительно</td>
+<td>А как продолжить?</td>
+<td>В группе есть возможность длительной работы и интеграции</td>
+<td>Описание подтверждённого устройства СС</td>
+
+</tr>
+</tbody>
+</table></div>
+<h2>Ветки смыслов и содержание</h2>
+<ul>
+<li>Другая жизнь: желание и прежний сценарий; декабрьский парадокс; не обещать универсальное счастье.</li>
+<li>Выбор: факт и интерпретация; эмоция не всегда диктует действие; можно отказаться от действия, если небезопасно.</li>
+<li>Себя в плюс: качества развиваются; не романтизировать травму, не превращать личность в неизменную сущность.</li>
+<li>Деньги и реализация: заранее снижаю цену, откладываю отклик, боюсь показать работу; возможный выбор и реальные ограничения.</li>
+<li>Отношения и вкус к жизни: соглашаюсь на неудобные планы, откладываю доступное желание; безопасность и свобода другой стороны.</li>
+<li>Доверие: авторские цитаты, примеры, практика, прозрачные условия. Кейсы только при наличии разрешения и без выдуманной статистики.</li>
+</ul>
+<h2>Возражения</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Возражение</th>
+<th>Ответ по смыслу</th>
+<th>Подтверждение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Я уже всё это знаю</td>
+<td>На МК будем применять вопросы к одному эпизоду; знакомая философия не выдаётся за новую</td>
+<td>Образец карты</td>
+</tr>
+<tr>
+<td>Я не знаю, чего хочу</td>
+<td>Начать с умеренно трудной ситуации, где хочется хотя бы небольшого изменения</td>
+<td>Вопросы 1–2</td>
+</tr>
+<tr>
+<td>Я не могу поменять обстоятельства</td>
+<td>Разделяем внешнее и доступные решения; не требуется действие любой ценой</td>
+<td>Вопрос 6</td>
+</tr>
+<tr>
+<td>Я боюсь публичного разбора</td>
+<td>Самостоятельная работа приватная, участие в разборе добровольное</td>
+<td>Правила эфира</td>
+</tr>
+<tr>
+<td>Я хочу больше денег</td>
+<td>Рассматриваем психологическую сторону решений, обучение заработку не входит</td>
+<td>Содержание и Частые вопросы</td>
+</tr>
+<tr>
+<td>За день ничего не изменится</td>
+<td>Задача — увидеть вариант и наметить шаг; опыт появится после действия</td>
+<td>Пример карты</td>
+</tr>
+<tr>
+<td>Уже была на бесплатном эфире</td>
+<td>Новое — самостоятельный завершённый цикл, если его подтвердит тест</td>
+<td>Демонстрация</td>
+</tr>
+<tr>
+<td>Подойдёт ли мне СС</td>
+<td>Отдельное предложение после практики, точные условия — по действующей спецификации</td>
+<td>Реестр и менеджер</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Авторские материалы для контента</h2>
+<p>05.05 — усиление себя; 16.09 — авторство и выбор; 21.09 — особенности и амбиции; 26.09 — проживание решения; июль — уже знакомый механизм; Маша — вымышленная героиня ноябрьской презентации, можно показать новый эпизод с явной маркировкой учебного примера. Никаких выдуманных клиентских результатов. 63%/953 использовать только с оговоркой «по слайду ноябрьской презентации», лучше не выносить в рекламу до первичного источника.</p>
+<div class="review" data-review="s4"><h2>Замечания команды</h2><p>Отметь решение и запиши правки.</p><div class="review-options"><button data-state="accepted">Принято</button><button data-state="revise">Доработать</button><button data-state="pending">Обсудить</button></div><textarea aria-label="Замечания: 04. Карта смыслов" placeholder="Что изменить, убрать или уточнить…"></textarea><small class="saved">Не отмечено</small></div></section><section class="page" data-title="05. Драматургия встречи" id="s5"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>05. Драматургия встречи</h1><span class="tag">Рабочая версия</span></div><p class="lead">Хронология, тезисы для ведущей, действия участницы и переходы между блоками. Не дословный сценарий.</p></div><div class="metrics"><div><b>150 мин</b><span>основной вариант</span></div><div><b>120 мин</b><span>сокращённый вариант</span></div><div><b>2</b><span>плановых добровольных разбора</span></div></div><h2>Ход мастер-класса</h2>
+<p><strong>150 минут</strong> как рабочий потолок, не подтверждённое время. Содержательная часть 120 минут, 8 минут резерва/вопросов, продуктовый блок 22 минуты. При сокращении сохраняем самостоятельную практику и её финал, уменьшаем число примеров и разборов. Сезонная рамка и Следующее действие отдельными модулями. Эфир не объявляем психотерапией или публичной диагностикой.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Время от начала</th>
+<th>Блок / слайды</th>
+<th>Тезисы для Дари</th>
+<th>Что делает участница</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00–06</td>
+<td>1–3. Открытие</td>
+<td>Та же ты — новая жизнь. Что сегодня получишь; право не делиться личным. Почему тема важна лично Дари (только реальный авторский пример)</td>
+<td>Понимает маршрут, готовит лист</td>
+</tr>
+<tr>
+<td>06–16</td>
+<td>4–7. Декабрьский конфликт</td>
+<td>Вчерашние обещания и сегодняшние действия; пример без осуждения; цель может быть желанной, обстоятельства реальны; не нужно заслуживать право жить новой личностью</td>
+<td>Выбирает одну сферу и умеренно трудный эпизод</td>
+</tr>
+<tr>
+<td>16–29</td>
+<td>8–12. Та же ты</td>
+<td>Пост 05.05, характер/качества как возможный ресурс, не абсолютная неизменность личности. «Качать в плюс» через контекст</td>
+<td>Записывает желание и качество/ресурс</td>
+</tr>
+<tr>
+<td>29–43</td>
+<td>13–17. Как повторяется сценарий</td>
+<td>Событие, интерпретация, реакция, привычное действие, последствия; не всё зависит от человека. Маша/цена — учебный пример</td>
+<td>Пишет факт, интерпретацию, реакцию и последствия</td>
+</tr>
+<tr>
+<td>43–57</td>
+<td>18–23. Точка выбора</td>
+<td>Собственное желание, факты и предположения, доступные варианты, страх может остаться, выбор не равен гарантии</td>
+<td>Рассматривает варианты; отличает доступное и неподконтрольное</td>
+</tr>
+<tr>
+<td>57–65</td>
+<td>24–25. Короткая пауза</td>
+<td>Ресурсы, безопасность, возможность пропустить вопрос. 3–4 минуты отдыха и вода</td>
+<td>Дорабатывает карту или отдыхает</td>
+</tr>
+<tr>
+<td>65–83</td>
+<td>26–30. Применение в реальной жизни</td>
+<td>Цена/найм, проявленность, отношения и вкус к жизни. Одна модель, несколько контекстов. Не курс заработка</td>
+<td>Сопоставляет со своей ситуацией</td>
+</tr>
+<tr>
+<td>83–108</td>
+<td>31–34. Выборочные разборы</td>
+<td>Два разборa до 10 минут, 5 минут общих выводов; третий только при наличии времени</td>
+<td>Параллельно применяет вопросы к себе; никто не обязан раскрываться</td>
+</tr>
+<tr>
+<td>108–120</td>
+<td>35–39. Завершение личной карты</td>
+<td>Проба, срок, поддержка, наблюдение после действия. Направление 2027, первый шаг, план пересмотра</td>
+<td>Готовая карта и выбранный следующий шаг либо наблюдение</td>
+</tr>
+<tr>
+<td>120–128</td>
+<td>40–41. Резерв/вопросы</td>
+<td>Смысловой итог и рефлексия; 8 минут на задержку/уточнения</td>
+<td>Понимает, что можно сделать независимо от покупки СС</td>
+</tr>
+<tr>
+<td>128–150</td>
+<td>42–49. СС</td>
+<td>Честный переход к длительной работе, механизм группы, «Либидо жизни», кому подходит, дата/длительность, условия после проверки, вопросы и Следующее действие</td>
+<td>Может осознанно принять решение, не покупать прямо сейчас</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Как проводим разборы</h2>
+<p>Перед эфиром: добровольные заявки по 3 вопросам (сфера, конкретная ситуация, чего хочется), без медицинских данных, контакты только для организации. Не брать в публичную работу свежие травматические истории, насилие, кризисные состояния, подробности об интимной жизни. Не обещать всем разбор. Модератор отбирает два разных учебно подходящих запроса, уточняет согласие на участие, запись и отдельно переиспользование; если повторное согласие отсутствует, исключить фрагмент из автоматической воронки. Допустима анонимизация и отказ без объяснения причин.
+В эфире: 1) факт/эпизод 1 мин; 2) желание, восприятие и реакция 3 мин; 3) доступное и неподконтрольное 2 мин; 4) варианты и собственный выбор 3 мин; 5) вывод без навязывания 1 мин. Зрителям — тот же вопрос для своей карты. Дари вправе остановить разбор. Если добровольцев нет, использовать помеченный учебный пример; если вопрос кризисный — остановить публичную работу, не диагностировать, предложить подходящую индивидуальную профессиональную помощь.</p>
+<h2>Ведущая: смысловые переходы</h2>
+<ul>
+<li>Из вступления к проблеме: чего хотела и где всё ещё повторяется.</li>
+<li>Из проблемы к авторской позиции: что именно можно развивать, сохраняя индивидуальность.</li>
+<li>Из позиции к механизму: покажи конкретный эпизод, затем предложи карту.</li>
+<li>Из механизма к выбору: отделить ощущение от дальнейшего решения, спросить о желании.</li>
+<li>Из выбора к реализации: показать несколько контекстов без обещаний результатов.</li>
+<li>Из разборов к завершению: вернуть внимание каждой к её собственной карте.</li>
+<li>Из результата к предложению: «Если тебе хочется продолжить эту работу»; отделить время продукта от законченной практики.</li>
+</ul>
+
+
+<details class="fold"><summary>Сокращённый сценарий и действия при задержке</summary><div class="fold-body"><p><strong>Резервный маршрут 120 минут</strong> (если согласованная длительность окажется меньше либо произошла задержка): 0–10 слайды 1–7; 10–20 слайды 8–12; 20–33 слайды 13–17; 33–47 слайды 18–23; 47–52 пауза 24–25; 52–62 два примера из 26–30; 62–77 один разбор и общая сверка 31–34; 77–94 слайды 35–39, полная практика; 94–100 слайды 40–41; 100–120 слайды 42–49. Не ускорять приватное заполнение карты ради продажи. Если задержка &gt;30 минут, убрать дополнительные примеры и второй разбор, предложить отдельный учебный пример, завершить карту; при серьёзном сбое техкоманда и продюсер решают про паузу/перенос. Не обещать всем личный разбор.</p>
+</div></details><details class="fold"><summary>Инструкция по выборочным разборам</summary><div class="fold-body"><h2>Выборочные разборы: модерация и этика</h2>
+<p>Рабочая инструкция · не утверждённая форма согласия.</p>
+<p>До эфира собираем добровольные заявки только при наличии ресурсов. Поля: предпочитаемое имя для эфира; контакт для организации; сфера; одна конкретная умеренно сложная ситуация; что хочется изменить. Не запрашиваем диагнозы, доходы, адреса, истории насилия, интимные детали. Текст «Выборочные разборы; личный разбор не гарантирован. Можно отказаться в любой момент». Согласие на участие, запись и последующее использование — раздельные, добровольные; юридически корректные формулировки проверяет ответственный специалист. Отказ от записи/переиспользования не должен лишать уже купленной общей практики.</p>
+<p>Модератор выбирает 2 добровольных запроса с различным контекстом, готовит запасной учебный пример. Перед эфиром подтверждает готовность, время и право выйти. В эфире не выводить переписку и данные без согласия. Если ситуация кризисная/небезопасная, остановить публичный разбор и предложить подходящую профессиональную помощь, не давать директив. При истечении времени завершить на самостоятельном посильном шаге или наблюдении. Не обещать разрешение запроса.</p>
+<p>Запись: отметить таймкоды разборов, статус согласия и ограничения доступа отдельно от таблица учёта маркетинга. Не размещать чувствительное содержание в аналитике. Для автоворонки использовать только явно разрешённые материалы; при отсутствии согласия вырезать разбор и вставить учебный пример. Не делать фрагменты с личными историями рекламой без отдельного разрешения.</p>
+</div></details><div class="review" data-review="s5"><h2>Замечания команды</h2><p>Отметь решение и запиши правки.</p><div class="review-options"><button data-state="accepted">Принято</button><button data-state="revise">Доработать</button><button data-state="pending">Обсудить</button></div><textarea aria-label="Замечания: 05. Драматургия встречи" placeholder="Что изменить, убрать или уточнить…"></textarea><small class="saved">Не отмечено</small></div></section><section class="page" data-title="06. Продолжение в «Союзе с собой»" id="s6"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>06. Продолжение в «Союзе с собой»</h1><span class="tag">Рабочая версия</span></div><p class="lead">Как перейти к предложению сезона после того, как участница завершила самостоятельную практику.</p></div><div class="compare"><div class="simplecard"><small>12 ДЕКАБРЯ</small><h2>Мастер-класс</h2><p>Одна ситуация, самостоятельная карта, следующий посильный шаг.</p></div><div class="simplecard"><small>СТАРТ 15 ДЕКАБРЯ</small><h2>Союз с собой</h2><p>10 недель групповой работы: новые ситуации, проживание решений и интеграция опыта.</p></div></div><h2>Основной переход</h2>
+<p>МК: увидела одну ситуацию, определила своё желание, заметила привычную реакцию, нашла возможный шаг. Это полезно само по себе.
+СС: длительный групповой процесс, где возникают новые реальные ситуации и появляется возможность глубже исследовать реакцию, проживать собственные решения, наблюдать опыт и возвращаться к работе. Не обещаем, что группа решит все проблемы или гарантированно изменит доход. Не утверждаем, что без СС результат МК пропадёт.</p>
+<h3>Блок 128–150 минут, тезисно (слайды 42–49)</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Слайд</th>
+<th>Тезис</th>
+<th>Задача</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>42</td>
+<td>Ты можешь использовать карту после встречи самостоятельно</td>
+<td>Напоминание об уже завершённом результате; карта завершена на 35–41</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Почему один выбор — только один эпизод, а новые ситуации будут возникать</td>
+<td>Потребность в повторении без создания искусственной проблемы</td>
+</tr>
+<tr>
+<td>44</td>
+<td>«Союз с собой»: длительная работа с отношениями с собой</td>
+<td>Позиционирование</td>
+</tr>
+<tr>
+<td>45</td>
+<td>5 сезон, «Либидо жизни»: чувствовать, хотеть, выбирать, создавать</td>
+<td>Связь с желаниями и реализацией; концепция, не полная программа</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Как группа помогает увидеть разные способы реагирования и выбирать самостоятельно</td>
+<td>Механизм, а не список непроверенных форматов</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Кому может подходить; кому нужна индивидуальная помощь или другой формат</td>
+<td>Самоотбор</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Старт 15.12, 10 недель; точные условия — в актуальном предложении</td>
+<td>Условия после сверки</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Если хочешь продолжить — открывай актуальную страницу / свяжись с командой</td>
+<td>Следующее действие, без выдуманной срочности</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Частые вопросы</h3>
+<ul>
+<li>«Я уже была на МК, зачем СС?» МК ограничен одним эпизодом, в группе — длительное исследование и интеграция. Можно использовать МК самостоятельно.</li>
+<li>«Что происходит в группе?» По подтверждённой архитектуре — работа с собой в присутствии других участниц, наблюдение и разные запросы; точный график, задания, записи и личный формат уточнить. Не обещать личную терапию каждой.</li>
+<li>«Это обучение заработку?» Нет. «Либидо жизни» связывает желания и реализацию, но программа не является курсом заработка.</li>
+<li>«Мне нужна индивидуальная помощь?» МК и группа не заменяют необходимую индивидуальную терапию/помощь при кризисе. Решение об участии добровольное.</li>
+<li>«Я уже внесла 2 000 ₽». Бронь и покупка МК — самостоятельные операции. Скидка 960 ₽ на переход в СС по предложению команды требует точных условий. До подтверждения не сообщать расчёт остатка.</li>
+<li>«Я уже оплатила СС». Уточнить доступ к МК у команды; не продавать автоматически повторно.</li>
+<li>«Сколько стоит СС/какие тарифы?» Только утверждённые актуальные условия. Ноябрьские цены не переносить автоматически.</li>
+</ul>
+<div class="note"><strong>Перед продажей сезона</strong><p>Уточнить актуальные тарифы и сроки, ссылку на покупку, условия брони и скидки 960 ₽, позднего входа, поддержку и доступ к МК для оплативших сезон. Ноябрьские суммы не переносим автоматически.</p></div><h3>Как совмещаем с предобучением</h3>
+<p>Предобучение — отдельный маршрут уже купивших, вводный процесс и организационная готовность. МК — одна завершённая практика, которую можно сделать независимо. Не продавать уже обещанную часть повторно; определить доступ оплатившим, согласовать календарь 12 декабря. Предложение: включить МК при существенном пересечении, иначе добровольный отдельный вход; решение не принято.</p>
+<div class="review" data-review="s6"><h2>Замечания команды</h2><p>Отметь решение и запиши правки.</p><div class="review-options"><button data-state="accepted">Принято</button><button data-state="revise">Доработать</button><button data-state="pending">Обсудить</button></div><textarea aria-label="Замечания: 06. Продолжение в «Союзе с собой»" placeholder="Что изменить, убрать или уточнить…"></textarea><small class="saved">Не отмечено</small></div></section><section class="page" data-title="07. Лендинг" id="s7"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>07. Лендинг</h1><span class="tag">На согласование</span></div><p class="lead">Тексты и последовательность восьми экранов страницы мастер-класса.</p></div><div class="landing"><article class="landing-hero"><div class="eyebrow">12 декабря · Живой мастер-класс Дари с разборами</div><h2>Та же ты.<br/>Новая жизнь.</h2><h3>Как изменить привычные реакции и начать жить так, как хочется тебе.</h3><p>Разберись, почему в твоей жизни повторяются одни и те же ситуации, и определи, что ты можешь начать выбирать иначе в 2027 году.</p><div class="landing-cta">Принять участие · 969 ₽</div><small>Макет кнопки, оплата не подключена</small></article><article class="landing-block"><div class="eyebrow">ЭКРАН 2</div><h2>Знакомые ситуации</h2><p>Ты хочешь больше зарабатывать, но в разговоре о стоимости работы снова предлагаешь скидку. Ты давно думаешь о своём деле, а первый шаг откладываешь до момента, когда будешь уверена в себе. Иногда соглашаешься на планы, которые тебе не подходят. Узнаёшь себя? На мастер-классе мы посмотрим, что происходит в таких ситуациях и где у тебя может появиться возможность другого решения.</p>
+</article><article class="landing-block"><div class="eyebrow">ЭКРАН 3</div><h2>Большая идея</h2><p>Каждый год нам предлагают стать лучшей версией себя. У тебя уже есть собственный характер, особенности и опыт. Ты можешь научиться по-другому воспринимать происходящее и выбирать, как действовать дальше. В этом и заключается идея «Та же ты. Новая жизнь.».</p>
+</article><article class="landing-block"><div class="eyebrow">ЭКРАН 4</div><h2>Что будем делать</h2><p><strong>Почему многое повторяется.</strong> Выберешь одну ситуацию, разберёшь, как ты её воспринимаешь и что делаешь привычно.
+<strong>Как качать себя в плюс.</strong> Посмотришь, какие качества и доступные ресурсы могут помочь тебе именно в этой ситуации.
+<strong>Точка выбора.</strong> Попробуешь увидеть альтернативные действия, учесть реальные ограничения и определить, что готова сделать дальше.
+<strong>Живые разборы.</strong> Дари разберёт несколько добровольных запросов, а ты сможешь параллельно работать со своей ситуацией.
+<strong>Мой следующий шаг.</strong> Зафиксируешь выбранное действие или наблюдение и наметишь дальнейшие шаги на 2027 год.</p>
+</article><article class="landing-block"><div class="eyebrow">ЭКРАН 5</div><h2>Что у тебя останется</h2><p>Карта твоего выбора — запись о конкретной жизненной ситуации, твоём желании, привычной реакции, доступных вариантах и следующем шаге. Её можно возвращать в работу после встречи.</p>
+</article><article class="landing-block"><div class="eyebrow">ЭКРАН 6</div><h2>Кто ведёт</h2><p>Дарья Малаховская (Дари), психолог, автор подхода «Точка выбора». В своей работе связывает исследование собственных реакций с самостоятельным выбором и проживанием его в обычной жизни. История «Роман с собой» → «Союз с собой» раскрыта в её публикации 05.09.2026.</p>
+</article><article class="landing-block"><div class="eyebrow">ЭКРАН 7</div><h2>Формат и покупка</h2><p>12 декабря 2026 года. Живая онлайн-встреча, презентация, самостоятельная практика, выборочные разборы. Один тариф — 969 ₽. Кнопка: <strong>Принять участие за 969 ₽</strong>.</p>
+</article><article class="landing-block"><div class="eyebrow">ЭКРАН 8</div><h2>Частые вопросы</h2><ul>
+<li>Надо ли рассказывать о себе? Нет. Можно выполнять вопросы для себя. Разборы добровольны и выборочны.</li>
+<li>Будет ли личный разбор у каждой? Нет, предусмотрены несколько разборов.</li>
+<li>Подойдёт ли, если уже была на эфирах? Формат построен вокруг самостоятельного применения подхода к одной ситуации.</li>
+<li>Научусь ли зарабатывать? Это психологический мастер-класс, а не обучение заработку. Деньги и реализация используются как примеры применения.</li>
+<li>Это терапия? Мастер-класс образовательный, не заменяет индивидуальную помощь. Можно пропустить любое упражнение.</li>
+</ul>
+</article></div><div class="note"><strong>Что уточнить перед продажами</strong><p>Время встречи, условия участия и записи, правила возврата, контакт поддержки и подтверждённая ссылка на оплату.</p></div><div class="review" data-review="s7"><h2>Замечания команды</h2><p>Отметь решение и запиши правки.</p><div class="review-options"><button data-state="accepted">Принято</button><button data-state="revise">Доработать</button><button data-state="pending">Обсудить</button></div><textarea aria-label="Замечания: 07. Лендинг" placeholder="Что изменить, убрать или уточнить…"></textarea><small class="saved">Не отмечено</small></div></section><section class="page" data-title="07. Воронка и лид-магнит" id="funnel"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>07. Воронка и лид-магнит</h1><span class="tag">На согласование</span></div><p class="lead">Куда приходит человек, что получает на каждом шаге и какие сообщения ему нужны.</p></div><div class="block"><h2>Путь покупательницы</h2><div class="chain"><div class="chainitem"><span>Знакомство</span><strong>Пост, сторис, Reels или короткий бесплатный материал</strong></div><div class="chainitem"><span>Интерес</span><strong>Лендинг: программа, результат и цена</strong></div><div class="chainitem"><span>Покупка</span><strong>Оплата 969 ₽</strong></div><div class="chainitem"><span>Подготовка</span><strong>Подтверждение и ссылка на эфир</strong></div><div class="chainitem"><span>Мастер-класс</span><strong>Практика и выборочные разборы</strong></div><div class="chainitem"><span>После встречи</span><strong>Завершённая карта и добровольное предложение «Союза с собой»</strong></div></div></div><h2>Лид-магнит «Один вопрос перед новым годом»</h2>
+<p>Не производить ещё один длинный ролик до 8.12: риск распыления команды. Основной вход — короткий бесплатный материал «Один вопрос перед новым годом» (пост, кружок 1–2 мин или короткое видео 5–7 мин, если готов ресурс). Польза: заметить одну повторяющуюся ситуацию, записать факт и желание; не проводить весь платный МК бесплатно.</p>
+<p>Структура видео (тезисы): 0:00–0:40 новогодний конфликт; 0:40–1:40 пример «хочу — действую привычно»; 1:40–3:20 авторская мысль о сохранении себя, вопрос «что произошло в последний раз?»; 3:20–4:30 частичная практика: что хотела, как поступила, что зависело от тебя; 4:30–5:30 вывод и приглашение 12.12 с 8.12, 969 ₽, самостоятельная работа и выборочные разборы. До 8.12 — только предложение вернуться за анонсом; после 8.12 — страница оплаты. Не требовать обязательного получения магнита перед покупкой.</p>
+<h2>Маршруты аудитории</h2>
+<p>Основной: контент → лендинг → покупка → подготовка → мастер-класс → предложение «Союза с собой». Бесплатный материал — дополнительный вход, его можно пропустить. Для женщин с бронью — отдельное приглашение и согласованные условия скидки. Готовые купить сезон могут сделать это напрямую. Уже оплатившим сезон не отправляем повторное предложение о покупке; доступ к мастер-классу согласуем отдельно.</p>
+<h3>Сообщения участницам</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Когда и зачем</th>
+<th>Аудитория и условие</th>
+<th>Текст сообщения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 декабря — приглашение</td>
+<td>Разрешённый контакт без оплаты СС/МК</td>
+<td>12 декабря Дари проведёт живой мастер-класс «Та же ты. Новая жизнь.». Будем работать с привычными реакциями и собственным выбором. Участие — 969 ₽. Программа и условия: [ссылка на мастер-класс].</td>
+</tr>
+<tr>
+<td>Незавершённая покупка</td>
+<td>Только если заказ действительно создан, контакт известен, согласие есть</td>
+<td>Ты начала оформление мастер-класса. Если хочешь завершить оплату, вернись к своему заказу: [ссылка на заказ]. Если возник вопрос, напиши [контакт поддержки].</td>
+</tr>
+<tr>
+<td>После оплаты</td>
+<td>оплачено, один раз</td>
+<td>Оплата участия в мастер-классе 12 декабря получена. Информация о встрече и подготовке: [ссылка на доступ]. При вопросах: [контакт поддержки].</td>
+</tr>
+<tr>
+<td>11 декабря — напоминание</td>
+<td>оплачено, доступ</td>
+<td>Завтра мастер-класс. Подготовь лист или заметки и выбери одну повседневную ситуацию, которую хотелось бы изменить. Время и ссылка: [информация о встрече]. Делиться личной историей необязательно.</td>
+</tr>
+<tr>
+<td>12 декабря — начало</td>
+<td>оплачено</td>
+<td>Сегодня встречаемся на мастер-классе. Начало: [время и часовой пояс]. Ссылка: [ссылка на эфир].</td>
+</tr>
+<tr>
+<td>После встречи</td>
+<td>оплачено</td>
+<td>Вернись к своей карте и запиши следующий посильный шаг. Материалы: [ссылка на материалы]. Если хочешь продолжить работу в «Союзе с собой», актуальные условия: [ссылка на Союз с собой].</td>
+</tr>
+<tr>
+<td>12–15 декабря — предложение СС</td>
+<td>интерес СС, не оплачено SS</td>
+<td>Если после мастер-класса захотелось продолжить работу с собственными реакциями и решениями, посмотри условия пятого сезона: [ссылка на Союз с собой]. Старт 15 декабря.</td>
+</tr>
+<tr>
+<td>Приглашение для брони СС</td>
+<td>подтверждённая бронь, не оплачено SS, не оплачено MK</td>
+<td>12 декабря Дари проводит отдельный мастер-класс за 969 ₽. Если хочешь познакомиться с практикой до старта сезона, программа здесь: [ссылка на мастер-класс]. Условия учёта скидки: [условия скидки после согласования].</td>
+</tr>
+<tr>
+<td>Помощь с доступом</td>
+<td>ошибка оплаты/доступа</td>
+<td>Напиши номер заказа или email, который указала при покупке. Команда проверит статус: [контакт поддержки]. Не просить номер карты, пароль или код.</td>
+</tr>
+</tbody>
+</table></div>
+<p>До отправки уточнить время, условия записи, ссылки и контакты. Сообщения отправляем только тем, кто согласился их получать.</p>
+<div class="review" data-review="funnel"><h2>Замечания команды</h2><p>Отметь решение и запиши правки.</p><div class="review-options"><button data-state="accepted">Принято</button><button data-state="revise">Доработать</button><button data-state="pending">Обсудить</button></div><textarea aria-label="Замечания: 07. Воронка и лид-магнит" placeholder="Что изменить, убрать или уточнить…"></textarea><small class="saved">Не отмечено</small></div></section><section class="page" data-title="08. Контент-план и прогрев" id="s8"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>08. Контент-план и прогрев</h1><span class="tag">Черновики на редактуру</span></div><p class="lead">Календарь 3–25 декабря, смысл каждого дня, материалы для площадок и черновики текстов.</p></div><h2>Логика прогрева и продаж</h2>
+<p>3–8 декабря — прогрев: желания, привычные сценарии, большая идея и подход Дари. 8–12 декабря — продажи мастер-класса: программа, практика, разборы и ответы на вопросы. 12–15 декабря — продажи «Союза с собой». 15–25 декабря — постпродажи, если поздний вход доступен.</p>
+<h2>Календарь 3–12 декабря</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Дата</th>
+<th>Ключевое убеждение</th>
+<th>Основной контент (ТГ)</th>
+<th>Stories / Reels (адаптация)</th>
+<th>Следующее действие и измерение</th>
+<th>Ответственный</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03.12</td>
+<td>Желание и повторение</td>
+<td>Пост-вопрос: что ты обещала себе в декабре 2025 и где сегодня всё ещё узнаёшь себя?</td>
+<td>3–4 сторис: один пример, открытый вопрос; без абстрактного опроса о счастье</td>
+<td>Ответить на вопрос; тематические ответы и их доля</td>
+<td>Дари + редактор</td>
+</tr>
+<tr>
+<td>04.12</td>
+<td>Против культа новой себя</td>
+<td>Кружок Дари о том, что менять человека необязательно; использовать оригинал/новую запись, согласовать</td>
+<td>Reels «тот же характер, разные способы действовать», 30–45 сек</td>
+<td>Сохранение, комментарий, ответы</td>
+<td>Дари + монтаж</td>
+</tr>
+<tr>
+<td>05.12</td>
+<td>Восприятие и реакция</td>
+<td>Один нейтральный учебный эпизод: цена или неудобные планы. Два варианта поведения; без обещания результата</td>
+<td>4 сторис: факт, интерпретация, реакция, выбор</td>
+<td>«Что у тебя происходит в похожей ситуации?»</td>
+<td>Редактор + Дари</td>
+</tr>
+<tr>
+<td>06.12</td>
+<td>Можно начать в нынешнем состоянии</td>
+<td>Пост/кружок: страх может остаться; качества и доступные ресурсы; раскрыть «качать в плюс»</td>
+<td>Reels с примером: чувствительность и ценность контекста</td>
+<td>Выбрать одно качество, которое помогает</td>
+<td>Дари + редактор</td>
+</tr>
+<tr>
+<td>07.12</td>
+<td>Внешние желания и доверие</td>
+<td>Авторский пост/фрагмент 26.09 с разрешением; пример денег и выбора. Анонс завтрашней встречи продаж</td>
+<td>Stories: 2 контекста (работа/отношения), вопрос аудитории</td>
+<td>«Завтра расскажем формат МК»; без ссылки на неопубликованный заказ</td>
+<td>Дари + команда</td>
+</tr>
+<tr>
+<td>08.12</td>
+<td>За что 969 ₽</td>
+<td>Открытие продаж: название, оффер, программа, результат, дата, цена, выборочные разборы</td>
+<td>Stories с 4 блоками и страница оплаты; Reels — главный контраст + приглашение</td>
+<td>Лендинг → оплатить; уникальные визиты, оплачено</td>
+<td>Продюсер + тех + редактор</td>
+</tr>
+<tr>
+<td>09.12</td>
+<td>Новизна для тёплых</td>
+<td>Показ заполненного учебного примера карты выбора (не клиентская история)</td>
+<td>Stories: вопрос и 2 ответа, демонстрация практики</td>
+<td>Участие 969 ₽; переходы, оплаты по источнику</td>
+<td>Дари + дизайнер</td>
+</tr>
+<tr>
+<td>10.12</td>
+<td>/Реализация</td>
+<td>Пост: хочу больше денег, но привычно отказываюсь от возможностей. Работа с реакциями, не обучение заработку</td>
+<td>Reels «страшно назвать цену» + stories Q&amp;A</td>
+<td>Посмотреть программу; покупки и вопросы</td>
+<td>Дари + редактор</td>
+</tr>
+<tr>
+<td>11.12</td>
+<td>Формат и возражения</td>
+<td>Частые вопросы: уже была на тренинге, разбор каждому?, нужна ли подготовка?, время/запись после подтверждения</td>
+<td>Кружок Дари: зачем живой формат. Stories: подтверждённые условия</td>
+<td>Оплата до фактического закрытия; покупателям отдельно напоминание</td>
+<td>Продюсер + тех</td>
+</tr>
+<tr>
+<td>12.12</td>
+<td>Сегодня</td>
+<td>Утром/до эфира приглашение, только если покупка ещё открыта; после эфира отдельное сообщение о СС</td>
+<td>Организационные stories, без трансляции личных разборов без согласия</td>
+<td>Оплатить до реального закрытия, участникам зайти; оплачено, присутствовали</td>
+<td>Тех + модератор</td>
+</tr>
+</tbody>
+</table></div>
+<h2>12–25 декабря: маршрут СС</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Дата</th>
+<th>Главная задача</th>
+<th>Контент / сегмент</th>
+<th>Следующее действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12.12 после МК</td>
+<td>Показать продолжение</td>
+<td>Участницам — завершение карты + ссылка на актуальное предложение; остальным — краткий итог без чужих историй</td>
+<td>Посмотреть условия СС</td>
+</tr>
+<tr>
+<td>13.12</td>
+<td>Один выбор и длительная интеграция</td>
+<td>Пост/письмо о разнице МК и СС; вопросы участниц без идентификации</td>
+<td>Условия / менеджер</td>
+</tr>
+<tr>
+<td>14.12</td>
+<td>Понимание формата</td>
+<td>Подтверждённое устройство группы, Частые вопросы, для кого подходит, вход и поддержка</td>
+<td>Задать вопрос / оформить по проверенной ссылке</td>
+</tr>
+<tr>
+<td>15.12</td>
+<td>Старт</td>
+<td>Факт начала только после подтверждения; уже оплатившим организационное сообщение. Остальным — актуальная возможность входа, если открыта</td>
+<td>Войти в эфир / уточнить доступ</td>
+</tr>
+<tr>
+<td>16.12</td>
+<td>Доверие через процесс</td>
+<td>Обобщённое авторское наблюдение о работе без раскрытия группы; если нет разрешения — авторский смысл</td>
+<td>Информация о позднем входе, если разрешён</td>
+</tr>
+<tr>
+<td>17.12</td>
+<td>Возражение «мне некогда»</td>
+<td>Реальный формат и время только после подтверждения; право отложить покупку</td>
+<td>Уточнить формат</td>
+</tr>
+<tr>
+<td>18.12</td>
+<td>Желание и действие</td>
+<td>Пример, как использовать карту в жизни (учебный или добровольно предоставленный)</td>
+<td>Самостоятельная практика / вопрос</td>
+</tr>
+<tr>
+<td>19.12</td>
+<td>Самостоятельность</td>
+<td>Авторская мысль о выборе без разрешения; не дожимать всех повторно</td>
+<td>Актуальные условия при открытом наборе</td>
+</tr>
+<tr>
+<td>20.12</td>
+<td>Обратная связь</td>
+<td>Короткий опрос участников МК: сделали ли шаг, что помогло/мешало, без личных подробностей</td>
+<td>Ответить добровольно</td>
+</tr>
+<tr>
+<td>21.12</td>
+<td>Вкус к жизни</td>
+<td>Оригинальный материал Дари о желании и реальной жизни</td>
+<td>Вопрос к себе / условия при открытом наборе</td>
+</tr>
+<tr>
+<td>22.12</td>
+<td>Реализация</td>
+<td>Один пример без обещаний дохода, связь с «Либидо жизни»</td>
+<td>Уточнить условия</td>
+</tr>
+<tr>
+<td>23.12</td>
+<td>Вопросы</td>
+<td>Частые вопросы по реально поступившим вопросам; никаких придуманных сообщений</td>
+<td>Менеджер, если набор открыт</td>
+</tr>
+<tr>
+<td>24.12</td>
+<td>Подведение смыслов</td>
+<td>Один авторский итог декабря; не создавать ложную срочность</td>
+<td>Только фактический Следующее действие</td>
+</tr>
+<tr>
+<td>25.12</td>
+<td>Закрытие периода</td>
+<td>Если набор действительно закрывается — точная информация. Иначе итог без «последнего шанса»</td>
+<td>Актуальный статус / лист ожидания при наличии</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Что подготовить команде</h2>
+<p>Обязательно: 6 основных материалов до 8.12 (включая анонс), 4 продающих публикации, один лендинг, одна страница оплаты, один показ карты, организационные сообщения. 2–3 коротких Reels на основе уже записанных кружков/простых съёмок. Stories адаптируют одну мысль, не создают новую кампанию. Дополнительно: отдельный бесплатный видео-магнит 5–7 мин только при готовом ресурсе; 2–3 дополнительные записи; реальные подтверждённые истории. Не снимать серию сложных видео до готовности практики. Публикации 15–25 можно объединять в 4–5 сильных единиц; календарь выше — резерв смыслов, а не обязательный ежедневный спам.</p>
+<h2>Вопрос аудитории перед запуском</h2>
+<p>3–5 декабря спросить: «Вспомни одну ситуацию, которая повторялась у тебя в этом году и которую тебе хотелось бы изменить. Что обычно происходило?» Дополнительный вопрос: «Чего ты хотела в тот момент?» Используем ответы для выбора примеров и формулировок. Личные истории не публикуем без разрешения.</p>
+<div class="block"><h2>Готовые черновики публикаций</h2><p>Для согласования с Дари. Открывай нужный день, проверяй и оставляй правки. Ссылки и условия подставляются после подтверждения.</p><details class="fold"><summary>3 декабря — вопрос</summary><div class="fold-body"><p>Вспомни, что ты хотела изменить в своей жизни в декабре прошлого года. Что из этого получилось? А где ты сегодня узнаёшь всё ту же ситуацию?</p>
+<p>Мне здесь интересны не списки целей. Вспомни один конкретный момент, когда тебе хотелось поступить иначе, но ты снова сделала привычное. Если захочешь, расскажи в ответах без личных подробностей.</p>
+</div></details><details class="fold"><summary>4 декабря — большая идея (основа для кружка, говорить своими словами)</summary><div class="fold-body"><p>Каждый декабрь нам предлагают стать лучшей версией себя. А я предлагаю посмотреть, что с тобой происходит в обычный вторник, когда тебя о чём-то просят, когда тебе страшно назвать цену, когда хочется сделать то, что давно откладывала. В этих ситуациях у тебя уже есть характер, опыт, желания. Вот с этим и можно начинать работать.</p>
+</div></details><details class="fold"><summary>5 декабря — механизм</summary><div class="fold-body"><p>Клиент спросил стоимость твоей работы. Ты ещё ничего не ответила, а уже решила, что ему будет дорого. И предлагаешь скидку. Это учебный пример, но посмотри, сколько в нём всего происходит до самого действия. Что ты знаешь о ситуации? Что предполагаешь? Чего хочешь сама? Иногда именно эти вопросы помогают увидеть, где появляется возможность другого выбора.</p>
+</div></details><details class="fold"><summary>6 декабря — ресурсы</summary><div class="fold-body"><p>Ты можешь оставаться чувствительной и при этом учиться выдерживать чужую оценку. Можешь быть требовательной и использовать это в работе, которую любишь. Свои качества можно развивать и применять по-разному. Попробуй вспомнить, когда одно твоё качество действительно помогло тебе.</p>
+</div></details><details class="fold"><summary>7 декабря — анонс</summary><div class="fold-body"><p>Завтра расскажем о встрече 12 декабря. Весь этот год Дари говорила о том, как восприятие и реакции связаны с выбором. На мастер-классе предлагаем попробовать этот подход на собственной ситуации. Подробности и условия участия — завтра.</p>
+</div></details><details class="fold"><summary>8 декабря — открытие продаж</summary><div class="fold-body"><p><strong>Та же ты. Новая жизнь.</strong> 12 декабря Дари проведёт живой мастер-класс с разборами.</p>
+<p>Как изменить привычные реакции и начать жить так, как хочется тебе.</p>
+<p>На встрече ты выберешь одну ситуацию, которая повторяется в твоей жизни, и попробуешь разобраться, что в ней происходит и какой шаг тебе доступен. Дари покажет подход на примерах и выборочных разборах. Ты сможешь работать со своей картой, даже если не захочешь рассказывать о себе публично.</p>
+<p>Участие — 969 ₽. Программа и условия: [ссылка на мастер-класс].</p>
+</div></details><details class="fold"><summary>9 декабря — показ практики</summary><div class="fold-body"><p>Вот что может получиться на мастер-классе. Учебная ситуация: я хочу работать на подходящих мне условиях, но каждый раз заранее снижаю цену. Что я знаю о запросе клиента? Что я додумываю? Что зависит от меня? Какой вариант могу проверить в следующий раз? На встрече ты будешь отвечать на эти вопросы про свою жизнь. [ссылка на мастер-класс]</p>
+</div></details><details class="fold"><summary>10 декабря — деньги и реализация</summary><div class="fold-body"><p>Бывает, что возможность уже есть, но мы даже не проверяем её. Вакансия кажется слишком хорошей. Предложить свои услуги страшно. О цене неловко говорить. У каждого здесь свои обстоятельства, и реакция — только часть происходящего. На мастер-классе будем исследовать именно эту часть и смотреть, какой выбор остаётся доступен. 12 декабря, участие 969 ₽. [ссылка на мастер-класс]</p>
+</div></details><details class="fold"><summary>11 декабря — FAQ</summary><div class="fold-body"><p>Нужно ли рассказывать о себе? Нет. Можно работать с собственной ситуацией в заметках. Будут ли личные разборы? Да, выборочные, без обещания разбора каждому. Уже была на предыдущих эфирах? Здесь основная задача — применить подход к одному собственному эпизоду и определить, что попробовать дальше. Время, доступ и правила: [ссылка на мастер-класс].</p>
+</div></details><details class="fold"><summary>12 декабря — день встречи</summary><div class="fold-body"><p>Сегодня «Та же ты. Новая жизнь.». Если ты уже участвуешь, подготовь лист или заметки и подумай об одной повседневной ситуации, которую хочется изменить. Время и ссылка — [информация о встрече]. Если продажи ещё открыты: программа и участие за 969 ₽ — [ссылка на мастер-класс].</p>
+</div></details></div><div class="review" data-review="s8"><h2>Замечания команды</h2><p>Отметь решение и запиши правки.</p><div class="review-options"><button data-state="accepted">Принято</button><button data-state="revise">Доработать</button><button data-state="pending">Обсудить</button></div><textarea aria-label="Замечания: 08. Контент-план и прогрев" placeholder="Что изменить, убрать или уточнить…"></textarea><small class="saved">Не отмечено</small></div></section><section class="page" data-title="09. Презентация и материалы" id="s9"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>09. Презентация и материалы</h1><span class="tag amber">На переработку</span></div><p class="lead">Содержательная основа презентации. Визуал будет переработан после согласования стратегии и программы.</p></div>
+
+
+
+<div class="note"><strong>Презентация — на переработку</strong><p>49 слайдов пока служат черновой содержательной основой. Финальный дизайн и подачу обсуждаем отдельно.</p></div><h2>Смысловая последовательность</h2><ol><li>Новогодний конфликт и выбор ситуации.</li><li>Индивидуальность и собственные ресурсы.</li><li>Почему сценарии повторяются.</li><li>Точка выбора: восприятие, реакции и действия.</li><li>Примеры применения в жизни.</li><li>Живые разборы.</li><li>Завершение личной карты выбора.</li><li>Предложение «Союза с собой».</li></ol><h2>Материалы для встречи</h2><ul><li>Презентация с тезисами для Дари.</li><li>Рабочий лист «Карта выбора» (см. <a href="#s2">Методическое ядро</a>).</li><li>Правила выборочных разборов (см. <a href="#s5">Драматургию</a>).</li></ul><div class="review" data-review="s9"><h2>Замечания команды</h2><p>Отметь решение и запиши правки.</p><div class="review-options"><button data-state="accepted">Принято</button><button data-state="revise">Доработать</button><button data-state="pending">Обсудить</button></div><textarea aria-label="Замечания: 09. Презентация и материалы" placeholder="Что изменить, убрать или уточнить…"></textarea><small class="saved">Не отмечено</small></div></section><section class="page" data-title="10. Проверка готовности" id="s10"><div class="pagehead"><div class="eyebrow">ДАРИ / МАСТЕР-КЛАСС · 12.12.2026</div><div class="headline"><h1>10. Проверка готовности</h1><span class="tag amber">Задачи команды</span></div><p class="lead">Что нужно согласовать и подготовить до проведения мастер-класса.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Подготовка по датам</h2><div class="table-scroll"><table><thead><tr><th>Когда</th><th>Кто</th><th>Что сделать</th></tr></thead><tbody><tr><td>4–5 декабря</td><td>Дари и продюсер</td><td>Согласовать вопросы карты выбора, учебный пример и границы практики. Проверить, понятно ли упражнение 3–5 добровольцам.</td></tr><tr><td>До 8 декабря</td><td>Продюсер и команда</td><td>Утвердить оффер, время встречи, условия участия, доступ к записи и скидку. Подготовить лендинг и проверить покупку и получение доступа.</td></tr><tr><td>11 декабря</td><td>Дари и команда эфира</td><td>Пройти всю встречу, проверить длительность, примеры, разборы и переход в «Союз с собой». Подготовить сокращённый вариант.</td></tr><tr><td>12 декабря</td><td>Команда эфира</td><td>Проверить готовность ведущей, презентации, связи с участницами, записи и актуального предложения сезона.</td></tr></tbody></table></div><h2>Что ещё требует решения</h2><ul class="team-tasks"><li><strong>Практика:</strong> Дари утверждает вопросы и достижимый результат за одну встречу.</li><li><strong>Условия:</strong> время, длительность, доступ к записи и возвраты.</li><li><strong>«Союз с собой»:</strong> актуальное предложение, условия брони и скидки 960 ₽, доступ к МК для оплативших сезон.</li><li><strong>Презентация:</strong> новая визуальная подача после проверки содержания.</li><li><strong>Разборы:</strong> заранее выбрать добровольные запросы и получить согласие на запись; личный разбор каждому не обещаем.</li></ul><h2>Распределение работы</h2><div class="table-scroll"><table><thead><tr><th>Роль</th><th>Задача</th></tr></thead><tbody><tr><td>Дари</td><td>Содержание, практика, разборы и репетиция.</td></tr><tr><td>Продюсер</td><td>Согласование оффера, условий и финальной программы.</td></tr><tr><td>Редактор и дизайнер</td><td>Контент, лендинг, презентация и материалы.</td></tr><tr><td>Модератор</td><td>Вопросы участниц, выбор разборов и сопровождение эфира.</td></tr><tr><td>Организатор эфира</td><td>Оплата, доступ, показ презентации и запись.</td></tr></tbody></table></div><p>Это план предстоящих действий. Репетиция и проверки с Дари ещё не проведены.</p><div class="review" data-review="s10"><h2>Замечания команды</h2><p>Отметь решение и запиши правки.</p><div class="review-options"><button data-state="accepted">Принято</button><button data-state="revise">Доработать</button><button data-state="pending">Обсудить</button></div><textarea aria-label="Замечания: 10. Проверка готовности" placeholder="Что изменить, убрать или уточнить…"></textarea><small class="saved">Не отмечено</small></div></section></main><div aria-label="Результаты поиска" class="searchpanel" role="region"></div><div class="toast" role="status"></div><script>(()=>{const qs=s=>document.querySelector(s),qsa=s=>[...document.querySelectorAll(s)],key='dari-mk-review-v11';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}const states={accepted:'Принято',revise:'Доработать',pending:'Обсудить'};function save(){try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){toast('Браузер не разрешил сохранение. Выгрузи замечания.')}}function toast(s){let t=qs('.toast');t.textContent=s;t.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display='none',2300)}function markers(){qsa('.nav a').forEach(a=>{let s=saved[a.dataset.id]?.state;a.querySelector('.mark').textContent=s==='accepted'?'✓':s==='revise'?'↻':s==='pending'?'?':''});let n=qsa('.review').filter(r=>saved[r.dataset.review]?.state==='accepted').length;qs('#progress').textContent=n+' разделов принято'}function page(){let id=decodeURIComponent(location.hash.slice(1))||'home';if(!document.getElementById(id)?.classList.contains('page'))id='home';qsa('.page').forEach(p=>p.classList.toggle('active',p.id===id));qsa('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.id===id));qs('aside').classList.remove('open');qs('.overlay').classList.remove('open');qs('.searchpanel').classList.remove('open');window.scrollTo(0,0)}window.addEventListener('hashchange',page);page();qsa('.review').forEach(r=>{let id=r.dataset.review;let x=saved[id]||{};r.querySelector('textarea').value=x.note||'';function draw(){let v=saved[id]||{};r.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.state===v.state));r.querySelector('.saved').textContent=(states[v.state]||'Не отмечено')+(v.note?' · замечания записаны':'');markers()}r.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{saved[id]={...saved[id],state:b.dataset.state};save();draw()}));r.querySelector('textarea').addEventListener('input',e=>{saved[id]={...saved[id],note:e.target.value};save();draw()});draw()});qs('#export').addEventListener('click',()=>{let text='# Замечания к мастер-классу Дари · версия для команды\n\n';qsa('.review').forEach(r=>{let id=r.dataset.review,x=saved[id];if(x&&(x.state||x.note))text+='## '+r.closest('.page').dataset.title+'\n'+(states[x.state]||'Без решения')+'\n\n'+(x.note||'')+'\n\n'});let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));a.download='DARI_MK_замечания.md';a.click();URL.revokeObjectURL(a.href);toast('Замечания выгружены')});let q=qs('#search'),panel=qs('.searchpanel');q.addEventListener('input',()=>{let term=q.value.trim().toLowerCase();panel.textContent='';if(!term){panel.classList.remove('open');return}panel.classList.add('open');qsa('.page').filter(p=>p.id!=='archive').forEach(p=>{let txt=p.innerText||p.textContent;let ix=txt.toLowerCase().indexOf(term);if(ix<0)return;let a=document.createElement('a');a.className='result';a.href='#'+p.id;let b=document.createElement('b');b.textContent=p.dataset.title;let sm=document.createElement('small');sm.textContent=txt.slice(Math.max(0,ix-45),ix+100).replace(/\s+/g,' ');a.append(b,sm);a.addEventListener('click',()=>{q.value='';panel.classList.remove('open')});panel.append(a)});if(!panel.children.length)panel.textContent='Ничего не найдено'});document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.classList.remove('open');qs('aside').classList.remove('open');qs('.overlay').classList.remove('open')}});qs('#menu').onclick=()=>{qs('aside').classList.toggle('open');qs('.overlay').classList.toggle('open')};qs('.overlay').onclick=()=>{qs('aside').classList.remove('open');qs('.overlay').classList.remove('open')};qsa('.copyoffer').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);toast('Оффер скопирован')}catch(e){let ta=document.createElement('textarea');ta.value=b.dataset.copy;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();toast('Оффер скопирован')}});markers()})();</script></body></html>
